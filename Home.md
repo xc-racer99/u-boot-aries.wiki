@@ -12,7 +12,7 @@ $ heimdall flash --KERNEL u-boot.bin
 For a regular boot, it loads the kernel from offset 0x1980000 on the OneNAND (this can be changed in include/configs/s5p_galaxys4g.h).  For a recovery boot (volume up held), the kernel is loaded from offset 0x2380000.  It supports loading a uImage as well as an Android boot image, but does not support a zImage (the u-boot support for zImages on ARM is limited to no compression/gzip zImages)
 
 **Does it fix the bootloader bug?**
-Many (all?) of the first-gen Galaxy S devices have a bug in the bootloader that prevents loading newer kernels than ~v3.4 without a patch such as https://github.com/tom3q/linux/commit/af96ebcba03b607ab93bd5778301890feb038479  I have no idea if this bootloader also exhibits that behaviour or not.
+Many (all?) of the first-gen Galaxy S devices have a bug in the bootloader that prevents loading newer kernels than ~v3.4 without a patch such as https://github.com/tom3q/linux/commit/af96ebcba03b607ab93bd5778301890feb038479  ~~I have no idea if this bootloader also exhibits that behaviour or not.~~ Based on a 3.10 kernel, this bug is no longer present.
 
 **Can IBL/PBL/SBL be replaced?**
 Possibly, but in any event not entirely.  Have a look at https://forum.xda-developers.com/showthread.php?t=1333424 for files included the signed first-stage bootloader.  Note that you can emulate the Unbrickable mod by wiping the IBL/PBL partition.  This can be done by mapping the PBL partition in the OneNAND layout and then running erase_image on it.
@@ -25,7 +25,7 @@ Booting from OneNAND
 Serial - u-boot prompt can be entered by following https://forum.xda-developers.com/showthread.php?t=1901376 I have had success with 619k and 512k resistors and a Raspberry Pi
 
 **What Doesn't?**
-The SD card is not detected properly - the error message "Card did not respond to voltage select!" is shown.
+The SD card is not detected properly - the error message "Card did not respond to voltage select!" is shown.  By changing the line "host->max_clk = 52000000;" to "host->max_clk = 400000;" the message disappears, but mmc_init still appears to fail.
 
 **What's Untested?**
 Everything else
