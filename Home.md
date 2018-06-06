@@ -1,4 +1,4 @@
-** WARNING: Read what's not working **
+**WARNING: Read what's not working**
 
 **What is it?**
 A port of u-boot to the SGH-T959P (Samsung Galaxy S Fascinate 4G, released by Telus in Canada), SGH-T959V (Samsung Galaxy S 4G, released by T-Mobile in the USA), and the SGH-T959W (Samsung Galaxy S 4G, released by Wind Mobile and Mobilicity in Canada).  It is not for the 4th generation Galaxy S devices, but for the first.  This approach could probably be used for the i9000, SGH-T959, or any other 1st generation Galaxy S device based on the S5PC110 platform.  The IPL/PBL/SBL are untouched and u-boot replaces the kernel (it's loaded from 0x32000000)
@@ -28,7 +28,7 @@ Yes, if it is less than v3.8, it needs a backport of f0cdbdd6d8ada085199e6250cbf
 * MMC
 
 **What Doesn't?**
-* I now have a bunch of new bad blocks on my device.  I don't know why, but it might be related to u-boot (more specifically, I suspect that writing to the OneNAND from U-Boot caused them, but I'm not sure...)
+* I now have a bunch of new bad blocks on my device.  I don't know why, but it might be related to u-boot (more specifically, I suspect that writing to the OneNAND from U-Boot caused them, but I'm not sure...).  Update: They appear to be reversible, but flashing with a) Heimdall/Odin, followed by running erase_image on the partition
 * The phone slows down and the colors are much more washed out
 * Don't know what happens when there's a bad block on either of the boot partitions...
 * Unknown...
