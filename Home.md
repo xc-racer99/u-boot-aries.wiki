@@ -21,11 +21,13 @@ Possibly, but in any event not entirely.  Have a look at https://forum.xda-devel
 Yes, if it is less than v3.8, it needs a backport of f0cdbdd6d8ada085199e6250cbf3b7fbe69392ac
 
 **What Works?**
-Booting from OneNAND
-Serial - u-boot prompt can be entered by following https://forum.xda-developers.com/showthread.php?t=1901376 I have had success with 619k and 512k resistors and a Raspberry Pi
+* Booting from OneNAND
+* Serial - u-boot prompt can be entered by following https://forum.xda-developers.com/showthread.php?t=1901376 I have had success with 619k and 512k resistors and a Raspberry Pi.  Note that it can be overloaded and cause the machine to restart/hang
+* MMC
 
 **What Doesn't?**
-The SD card is not detected properly - the error message "Card did not respond to voltage select!" is shown.  By changing the line "host->max_clk = 52000000;" to "host->max_clk = 400000;" the message disappears, but mmc_init still appears to fail.
+* Don't know what happens when there's a bad block on either of the boot partitions...
+* Unknown...
 
 **What's Untested?**
 Everything else
