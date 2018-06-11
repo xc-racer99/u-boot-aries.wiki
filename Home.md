@@ -23,13 +23,13 @@ Possibly, but in any event not entirely.  Have a look at https://forum.xda-devel
 Yes, if it is less than v3.8, it needs a backport of f0cdbdd6d8ada085199e6250cbf3b7fbe69392ac
 
 **What Works?**
-* Booting from OneNAND
+* Booting from OneNAND, booting from MMC
 * Serial - u-boot prompt can be entered by following https://forum.xda-developers.com/showthread.php?t=1901376 I have had success with 619k and 512k resistors and a Raspberry Pi.  Note that it can be overloaded and cause the machine to restart/hang
 * MMC
 
 **What Doesn't?**
 * I now have a bunch of new bad blocks on my device.  I don't know why, but it might be related to u-boot (more specifically, I suspect that writing to the OneNAND from U-Boot caused them, but I'm not sure...).  Update: They appear to be reversible, but flashing with a) Heimdall/Odin, followed by running erase_image on the partition
-* The phone slows down and the colors are much more washed out
+* ~~The phone slows down and the colors are much more washed out~~ Fixed in 778e81244ab0d63f79657bd9c985007f01781cf7
 * Don't know what happens when there's a bad block on either of the boot partitions...
 * Unknown...
 
