@@ -28,7 +28,7 @@ Yes, if it is less than v3.8, it needs a backport of f0cdbdd6d8ada085199e6250cbf
 * MMC
 
 **What Doesn't?**
-* ~~I now have a bunch of new bad blocks on my device.  I don't know why, but it might be related to u-boot (more specifically, I suspect that writing to the OneNAND from U-Boot caused them, but I'm not sure...).~~  Update: I don't think this was related to u-boot, but rather to an unexpected power cut.  It was reversible by running erase_image on the partition Update 2: Related to using the onenand write command in u-boot.
+* ~~I now have a bunch of new bad blocks on my device.  I don't know why, but it might be related to u-boot (more specifically, I suspect that writing to the OneNAND from U-Boot caused them, but I'm not sure...).~~  Update: I don't think this was related to u-boot, but rather to an unexpected power cut.  It was reversible by flashing the blocks with Odin/Heimdall and then running erase_image on the blocks Update 2: Related to using the onenand write command in u-boot.
 * ~~The phone slows down and the colors are much more washed out~~ Fixed in 778e81244ab0d63f79657bd9c985007f01781cf7 and fa146066bbbbde2c91ae3ae21f918e3e972fc417
 * Don't know what happens when there's a bad block on either of the boot partitions...
 * Unknown...
