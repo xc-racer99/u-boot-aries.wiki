@@ -11,7 +11,10 @@ The resulting u-boot.bin can be flashed with heimdall:
 $ heimdall flash --KERNEL u-boot.bin
 
 **Where does it load the kernel from?**
-For a regular boot, it loads the kernel from offset 0x1980000 on the OneNAND (this can be changed in include/configs/s5p_galaxys4g.h).  For a recovery boot (volume up held), the kernel is loaded from offset 0x2380000.  It supports loading a uImage as well as an Android boot image, but does not support a zImage (the u-boot support for zImages on ARM is limited to no compression/gzip zImages)
+For a regular boot, it loads the kernel from offset 0x1980000 on the OneNAND (this can be changed in include/configs/s5p_galaxys4g.h).  For a recovery boot (volume up held), the kernel is loaded from offset 0x2380000.  It supports loading a uImage as well as an Android boot image, but does not support a zImage (the u-boot support for zImages on ARM is limited to no compression/gzip zImages).
+
+To flash new kernel (so it'll be booted by u-boot in regular boot) use following command
+> heimdall flash --RECOVERY uImage
 
 **Does it fix the bootloader bug?**
 Many (all?) of the first-gen Galaxy S devices have a bug in the bootloader that prevents loading newer kernels than ~v3.4 without a patch such as https://github.com/tom3q/linux/commit/af96ebcba03b607ab93bd5778301890feb038479  ~~I have no idea if this bootloader also exhibits that behaviour or not.~~ Based on a 3.10 kernel, this bug is no longer present.  Note that it may be possible to work around the bug with stock bootloaders by using https://github.com/fourkbomb/linux/commit/2a6027178ae40c1d3baa965fe21b19cbf09493ce but I haven't tested.
