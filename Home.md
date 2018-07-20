@@ -1,15 +1,18 @@
 **WARNING: Read what's not working**
 
 **What is it?**
-A port of u-boot to the SGH-T959P (Samsung Galaxy S Fascinate 4G, released by Telus in Canada), SGH-T959V (Samsung Galaxy S 4G, released by T-Mobile in the USA), and the SGH-T959W (Samsung Galaxy S 4G, released by Wind Mobile and Mobilicity in Canada).  It is not for the 4th generation Galaxy S devices, but for the first.  This approach could probably be used for the i9000, SGH-T959, or any other 1st generation Galaxy S device based on the S5PC110 platform.  The IPL/PBL/SBL are untouched and u-boot replaces the kernel (it's loaded from 0x32000000)
+Originally a port of u-boot to the SGH-T959P (Samsung Galaxy S Fascinate 4G, released by Telus in Canada), it now supports most variants of the first-gen Galaxy S devices.  The IPL/PBL/SBL are untouched and u-boot replaces the kernel (it's loaded from 0x32000000)
 
 **How to Build?**
+```
 $ export ARCH=arm CROSS_COMPILE=<PATH_TO_CC>
-$ make s5p_galaxys4g_defconfig
+$ make s5p_aries_defconfig
 $ make -jN
+```
 The resulting u-boot.bin can be flashed with heimdall:
+```
 $ heimdall flash --KERNEL u-boot.bin
-
+```
 **Where does it load the kernel from?**
 For a regular boot, it loads the kernel from offset 0x1980000 on the OneNAND (this can be changed in include/configs/s5p_galaxys4g.h).  For a recovery boot (volume up held), the kernel is loaded from offset 0x2380000.  It supports loading a uImage as well as an Android boot image, but does not support a zImage (the u-boot support for zImages on ARM is limited to no compression/gzip zImages).
 
@@ -17,7 +20,7 @@ To flash new kernel (so it'll be booted by u-boot in regular boot) use following
 > heimdall flash --RECOVERY uImage
 
 **Does it fix the bootloader bug?**
-Many (all?) of the first-gen Galaxy S devices have a bug in the bootloader that prevents loading newer kernels than ~v3.4 without a patch such as https://github.com/tom3q/linux/commit/af96ebcba03b607ab93bd5778301890feb038479  ~~I have no idea if this bootloader also exhibits that behaviour or not.~~ Based on a 3.10 kernel, this bug is no longer present.  Note that it may be possible to work around the bug with stock bootloaders by using https://github.com/fourkbomb/linux/commit/2a6027178ae40c1d3baa965fe21b19cbf09493ce but I haven't tested.
+Many (all?) of the first-gen Galaxy S devices have a bug in the bootloader that prevents loading newer kernels than ~v3.4 without a patch such as https://github.com/tom3q/linux/commit/af96ebcba03b607ab93bd5778301890feb038479  ~~I have no idea if this bootloader also exhibits that behaviour or not.~~ Based on a 3.10 kernel, this bug is no longer present.  Note that it may be possible to work around the bug with stock bootloaders by using https://github.com/fourkbomb/linux/commit/2a6027178ae40c1d3baa965fe21b19cbf09493ce but I haven't tested.  Additionally, it can boot https://github.com/PabloPL/linux
 
 **Can IBL/PBL/SBL be replaced?**
 Possibly, but in any event not entirely.  Have a look at https://forum.xda-developers.com/showthread.php?t=1333424 for files included the signed first-stage bootloader.  Note that you can emulate the Unbrickable mod by wiping the IBL/PBL partition.  This can be done by mapping the PBL partition in the OneNAND layout and then running erase_image on it.
@@ -27,7 +30,7 @@ Yes, if it is less than v3.8, it needs a backport of f0cdbdd6d8ada085199e6250cbf
 
 **What Works?**
 * Booting from OneNAND, booting from MMC
-* Serial - u-boot prompt can be entered by following https://forum.xda-developers.com/showthread.php?t=1901376 I have had success with 619k and 512k resistors and a Raspberry Pi.  Note that it can be overloaded (ie transferring the kernel over serial) and cause the machine to restart/hang
+* Serial - u-boot prompt can be entered by following https://forum.xda-developers.com/showthread.php?t=1901376 I have had success with 619k and 512k resistors and a Raspberry Pi.  Note that it can be overloaded (ie transferring a kernel over serial) and cause the machine to restart/hang
 * MMC
 
 **What Doesn't?**
