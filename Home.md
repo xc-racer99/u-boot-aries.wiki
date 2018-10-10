@@ -1,5 +1,3 @@
-**WARNING: Read what's not working**
-
 **What is it?**
 Originally a port of u-boot to the SGH-T959P (Samsung Galaxy S Fascinate 4G, released by Telus in Canada), it now supports most variants of the first-gen Galaxy S devices.  The IPL/PBL/SBL are untouched and u-boot replaces the kernel (it's loaded from 0x32000000)
 
@@ -32,12 +30,10 @@ Yes, if it is less than v3.8, it needs a backport of f0cdbdd6d8ada085199e6250cbf
 * Booting from OneNAND, booting from MMC
 * Serial - u-boot prompt can be entered by following https://forum.xda-developers.com/showthread.php?t=1901376 I have had success with 619k and 512k resistors and a Raspberry Pi.  Note that it can be overloaded (ie transferring a kernel over serial) and cause the machine to restart/hang
 * MMC
+* Self-update
+* ENV in OneNAND
+* Mass Storage
 
 **What Doesn't?**
-* ~~I now have a bunch of new bad blocks on my device.  I don't know why, but it might be related to u-boot (more specifically, I suspect that writing to the OneNAND from U-Boot caused them, but I'm not sure...).~~  Update: I don't think this was related to u-boot, but rather to an unexpected power cut.  It was reversible by flashing the blocks with Odin/Heimdall and then running erase_image on the blocks Update 2: Related to using the onenand write command in u-boot. Update 3: Fixed in 88bf7bfa3ce8b417d63ba9b74441251aa85a666b Update 4: There is still something wrong...  Writing works fine, but then re-reading causes a corruption...  heimdall/erase_image method still fixes things
+* ~~I now have a bunch of new bad blocks on my device.  I don't know why, but it might be related to u-boot (more specifically, I suspect that writing to the OneNAND from U-Boot caused them, but I'm not sure...).  Update: I don't think this was related to u-boot, but rather to an unexpected power cut.  It was reversible by flashing the blocks with Odin/Heimdall and then running erase_image on the blocks Update 2: Related to using the onenand write command in u-boot. Update 3: Fixed in 88bf7bfa3ce8b417d63ba9b74441251aa85a666b Update 4: There is still something wrong...  Writing works fine, but then re-reading causes a corruption...  heimdall/erase_image method still fixes things~~ Pseudo bad blocks were caused by not erasing the OneNAND prior to writing it.  Apparently you need to.
 * ~~The phone slows down and the colors are much more washed out~~ Fixed in 778e81244ab0d63f79657bd9c985007f01781cf7 and fa146066bbbbde2c91ae3ae21f918e3e972fc417
-* Don't know what happens when there's a bad block on either of the boot partitions...
-* Unknown...
-
-**What's Untested?**
-Everything else
