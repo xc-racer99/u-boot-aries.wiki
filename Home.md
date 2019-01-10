@@ -12,7 +12,7 @@ The resulting u-boot.bin can be flashed with heimdall:
 $ heimdall flash --KERNEL u-boot.bin
 ```
 **Where does it load the kernel from?**
-For a regular boot, it loads the kernel from offset 0x1980000 on the OneNAND (this can be changed in include/configs/s5p_galaxys4g.h).  For a recovery boot (volume up held), the kernel is loaded from offset 0x2380000.  It supports loading a uImage as well as an Android boot image, but does not support a zImage (the u-boot support for zImages on ARM is limited to no compression/gzip zImages).
+For a regular boot, it loads the kernel from offset 0x1980000 on the OneNAND (this can be changed in include/configs/s5p_aries.h).  For a recovery boot (volume up held), the kernel is loaded from offset 0x2380000.  It supports loading a uImage as well as an Android boot image, but does not support a zImage (the u-boot support for zImages on ARM is limited to no compression/gzip zImages).
 
 To flash new kernel (so it'll be booted by u-boot in regular boot) use following command
 > heimdall flash --RECOVERY uImage
