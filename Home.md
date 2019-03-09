@@ -24,7 +24,7 @@ Many (all?) of the first-gen Galaxy S devices have a bug in the bootloader that 
 Possibly, but in any event not entirely.  Have a look at https://forum.xda-developers.com/showthread.php?t=1333424 for files included the signed first-stage bootloader.  Note that you can emulate the Unbrickable mod by wiping the IBL/PBL partition.  This can be done by mapping the PBL partition in the OneNAND layout and then running erase_image on it.
 
 **Does a client kernel need modding?**
-Yes, if it is less than v3.8, it needs a backport of f0cdbdd6d8ada085199e6250cbf3b7fbe69392ac
+Yes, if it is less than v3.8, it needs a backport of f0cdbdd6d8ada085199e6250cbf3b7fbe69392ac  Additionally, if you're booting an Android image, it is recommended to apply https://github.com/xc-racer99/android_kernel_samsung_aries/commit/66c71640f2bfd4911b4c95971427f48f4c4e30f8 so that the bootanimation works properly.
 
 **What Works?**
 * Booting from OneNAND, booting from MMC
