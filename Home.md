@@ -36,7 +36,7 @@ Yes, if it is less than v3.8, it needs a backport of f0cdbdd6d8ada085199e6250cbf
 * * Power key + vol down - Other
 
 **What Works?**
-* Booting from OneNAND, booting from MMC
+* Booting from OneNAND, MMC and SD card
 * Serial - u-boot prompt can be entered by following https://forum.xda-developers.com/showthread.php?t=1901376 I have had success with 619k and 512k resistors and a Raspberry Pi.  Note that it can be overloaded (ie transferring a kernel over serial) and cause the machine to restart/hang
 * MMC
 * Self-update
