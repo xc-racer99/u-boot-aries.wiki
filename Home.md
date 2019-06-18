@@ -26,6 +26,15 @@ Possibly, but in any event not entirely.  Have a look at https://forum.xda-devel
 **Does a client kernel need modding?**
 Yes, if it is less than v3.8, it needs a backport of f0cdbdd6d8ada085199e6250cbf3b7fbe69392ac  Additionally, if you're booting an Android image, it is recommended to apply https://github.com/xc-racer99/android_kernel_samsung_aries/commit/66c71640f2bfd4911b4c95971427f48f4c4e30f8 so that the bootanimation works properly.
 
+**BOOT modes**
+* Normal boot (Power key only) - boot into last booted mode (for example boot from mmc/sdcard)
+* Boot menu
+* * Power key + Home - Galaxy S/Galaxy S B
+* * Power key + vol up - Other
+* Recovery boot
+* * Power key + Vol up - Galaxy S/Galaxy S B
+* * Power key + vol down - Other
+
 **What Works?**
 * Booting from OneNAND, booting from MMC
 * Serial - u-boot prompt can be entered by following https://forum.xda-developers.com/showthread.php?t=1901376 I have had success with 619k and 512k resistors and a Raspberry Pi.  Note that it can be overloaded (ie transferring a kernel over serial) and cause the machine to restart/hang
