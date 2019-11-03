@@ -19,7 +19,7 @@ For a regular Android boot, it loads the kernel from offset 0x1980000 on the One
 To flash new Android kernel (so it'll be booted by u-boot in Android boot) use following command
 > heimdall flash --RECOVERY uImage
 
-Mainline linux kernels are booted via extlinux.  You need a bootable vfat partition with a file in extlinux/extlinux.conf that describes where the kernels are.  More info at https://systemd.io/BOOT_LOADER_SPECIFICATION
+Mainline linux kernels are booted via extlinux.  You need a bootable vfat partition with a file in **extlinux/extlinux.conf** (or **/boot/extlinux/extlinux.conf**) that describes where the kernels are.  More info at https://systemd.io/BOOT_LOADER_SPECIFICATION
 
 To switch between modes (eg dual-boot Android and Mainline), see the Boot Modes section below.
 
